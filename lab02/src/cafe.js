@@ -9,12 +9,13 @@
 // menuNames(menu) → ["Thai Iced Tea", "Americano", ...]
 export function menuNames(menu) {
   // TODO
+  return menu.map(item => item.name);
 }
 
 // Task 2 — filter
 // Return only the items whose `available` is true.
 export function availableItems(menu) {
-  // TODO
+  return menu.filter((i) => i.available);
 }
 
 // Task 3 — find
@@ -22,6 +23,7 @@ export function availableItems(menu) {
 // findItem(menu, "F01") → { id: "F01", name: "Khao Soi", ... }
 export function findItem(menu, id) {
   // TODO
+  return menu.find(item => item.id === id);
 }
 
 // Task 4 — filter + map
@@ -29,6 +31,9 @@ export function findItem(menu, id) {
 // availableIn(menu, "dessert") → ["Mango Sticky Rice", "Coconut Ice Cream"]
 export function availableIn(menu, category) {
   // TODO
+  return menu
+    .filter(item => item.available && item.category === category)
+    .map(item => item.name);
 }
 
 // Task 5 — template literal + destructuring
@@ -38,7 +43,12 @@ export function availableIn(menu, category) {
 // Hint: start with  const { name, price, available } = item;
 export function menuLine(item) {
   // TODO
+  
+  const { name, price, available } = item;
+  const line = `${name} — ${price} THB`;
+  return available ? line : `${line} (sold out)`;
 }
+
 
 // Task 6 — spread
 // Return a NEW item with the price reduced by `percent`, rounded to a whole baht.
