@@ -87,10 +87,28 @@ export function averageOrder(orders, menu) {
 // Task 9 — return the NAME of the item with the highest total quantity sold.
 export function bestSeller(orders, menu) {
   // TODO
+   const counts = orders
+    .flatMap(order => order.items)
+    .reduce((acc, line) => {
+      acc[line.menuId] = (acc[line.menuId] || 0) + line.qty;
+      return acc;
+    }, {});
+
+  const [topId] = Object.entries(counts)
+    .reduce((best, entry) => (entry[1] > best[1] ? entry : best));
+
+  return findItem(menu, topId).name;
 }
+
 
 // Task 10 — group item names by category:
 // { drink: ["Thai Iced Tea", ...], food: [...], dessert: [...] }
 export function namesByCategory(menu) {
   // TODO
+   return menu.reduce((groups, item) => {
+    groups[item.category] = groups[item.category] || [];
+    groups[item.category].push(item.name);
+    return groups;
+  }, {});
+
 }
