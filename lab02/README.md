@@ -18,7 +18,7 @@ npm start        # Part D — the daily report
 
 ## My own function (Part D)
 
-_itemsWithTag(menu, tag) is a function that finds all menu items with the tag I want.
+itemsWithTag(menu, tag) is a function that finds all menu items with the tag I want.
 
 For example, itemsWithTag(menu, "spicy") will return ["Khao Soi", "Basil Chicken Rice"].
 
