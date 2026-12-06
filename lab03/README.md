@@ -26,8 +26,9 @@ _Add a screenshot of your page with the weather line: save it as `screenshot.png
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: why does `fetch` need `await` twice? What does your page show while it waits, and when it fails?_
+I learned how to use fetch and await to get data from a server. I also learned how to show loading and error messages, use 
+Promise.all to fetch data at the same time, and display weather data from an API.
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+I used Claude to help explain the things I learned this week, such as fetch, await, Promise.all, and working with APIs.
